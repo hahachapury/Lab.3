@@ -1,6 +1,5 @@
 import tkinter as tk
 import random
-import string
 
 
 # keygen func
@@ -12,7 +11,7 @@ def generate_key():
 
     block1 = "".join(random.sample(word, 3))
     digits = [str((ord(c) - 64) % 10) for c in word]
-    block2 = "".join(digits)[:6]
+    block2 = "".join(digits)
     block3 = "".join(random.sample(word, 3))
     key = f"{block1}-{block2}-{block3}"
     key_label.config(text=key)
@@ -40,5 +39,6 @@ canvas.create_window(250, 100, window=button)
 # output
 key_label = tk.Label(root, text="", font=("Arial", 16), bg="green")
 canvas.create_window(250, 180, window=key_label)
+
 
 root.mainloop()
